@@ -1,0 +1,42 @@
+# Render Blueprint for the VV Boutique Quarkus backend.
+# Deploy from this repo: https://render.com/docs/blueprint
+#
+# Fill in the Neon connection details (DB_URL / DB_PASSWORD) and set
+# CORS_ORIGINS to your Vercel frontend domain.
+# S3 (Neon Object Storage) values are provided; the secret ones are prompted.
+
+services:
+  - type: web
+    name: vv-boutique-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /q/health
+    envVars:
+      - key: DB_URL
+        sync: false
+      - key: DB_USERNAME
+        value: "neondb_owner"
+      - key: DB_PASSWORD
+        sync: false
+      - key: AWS_ENDPOINT_URL_S3
+        value: "https://br-restless-queen-bi6pn8i7.storage.c-5.ap-southeast-1.aws.neon.tech"
+      - key: AWS_ACCESS_KEY_ID
+        value: "nak_live_f224081434e841708af6c6ffe347cb65"
+      - key: AWS_SECRET_ACCESS_KEY
+        sync: false
+      - key: AWS_REGION
+        value: "ap-southeast-1"
+      - key: APP_S3_BUCKET
+        value: "assets-public"
+      - key: CORS_ORIGINS
+        value: "https://<your-vercel-frontend-domain>"
+      - key: APP_SEED_DEMO_DATA
+        value: "true"
+      - key: APP_RAZORPAY_MOCK_ENABLED
+        value: "true"
+      - key: MAIL_MOCK
+        value: "true"
+      - key: PORT
+        value: "8080"
