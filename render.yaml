@@ -31,7 +31,7 @@ services:
       - key: APP_S3_BUCKET
         value: "assets-public"
       - key: CORS_ORIGINS
-        value: "https://<your-vercel-frontend-domain>"
+        value: "https://shoppingvv.vercel.app"
       - key: APP_SEED_DEMO_DATA
         value: "true"
       - key: APP_RAZORPAY_MOCK_ENABLED
